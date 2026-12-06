@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A dreamy 3D, romantic, animated love letter and memory keepsake made just for my favorite person.">
+  <meta name="theme-color" content="#FFF4F8">
+  <title>For My Favorite Person</title>
+
+  <!-- Google Fonts: Cute Rounded Body + Romantic Handwritten & Serif Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lenis Smooth Scroll Styles -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
+
+  <!-- Project Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Modern Web Libraries via CDN -->
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/embla-carousel@8.6.0/embla-carousel.umd.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!-- Accessible Live Region for Dynamic Announcements -->
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Skip Link for Keyboard Users -->
+  <a href="#hero-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <!-- Cute Preloader Overlay -->
+  <div id="preloader" class="preloader" role="status" aria-label="Loading your surprise">
+    <div class="preloader-card">
+      <div class="preloader-halo" aria-hidden="true"></div>
+      <div class="preloader-bear" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="102" height="102">
+          <!-- Cute Bear Ears -->
+          <circle cx="32" cy="34" r="16" fill="#F4C7B8" stroke="#E5A592" stroke-width="2.5"/>
+          <circle cx="32" cy="34" r="9" fill="#FFB6D0"/>
+          <circle cx="88" cy="34" r="16" fill="#F4C7B8" stroke="#E5A592" stroke-width="2.5"/>
+          <circle cx="88" cy="34" r="9" fill="#FFB6D0"/>
+          <!-- Bear Head -->
+          <ellipse cx="60" cy="64" rx="38" ry="34" fill="#F8D8CE" stroke="#E5A592" stroke-width="2.5"/>
+          <!-- Snout -->
+          <ellipse cx="60" cy="72" rx="14" ry="11" fill="#FFFDFB"/>
+          <ellipse cx="60" cy="68" rx="5" ry="3.5" fill="#4A2E35"/>
+          <path d="M55 74 Q60 79 65 74" fill="none" stroke="#4A2E35" stroke-width="2" stroke-linecap="round"/>
+          <!-- Eyes & Blush -->
+          <circle cx="44" cy="58" r="3.5" fill="#4A2E35"/>
+          <circle cx="45.2" cy="56.8" r="1.2" fill="#FFFFFF"/>
+          <circle cx="76" cy="58" r="3.5" fill="#4A2E35"/>
+          <circle cx="77.2" cy="56.8" r="1.2" fill="#FFFFFF"/>
+          <ellipse cx="36" cy="66" rx="6" ry="3.5" fill="#FF9EC4" opacity="0.65"/>
+          <ellipse cx="84" cy="66" rx="6" ry="3.5" fill="#FF9EC4" opacity="0.65"/>
+          <!-- Beating Heart -->
+          <path class="preloader-heart" d="M60 108 C60 108 42 96 42 85 C42 79 47 75 52 75 C56 75 59 77 60 80 C61 77 64 75 68 75 C73 75 78 79 78 85 C78 96 60 108 60 108 Z" fill="#FF6B9E" stroke="#FFFDFB" stroke-width="2"/>
+        </svg>
+      </div>
+      <p class="preloader-text">Tying the satin ribbon just for you...</p>
+    </div>
+  </div>
+
+  <!-- Special Grand Opening 3D Portal Envelope Gate -->
+  <section id="opening-gate" class="opening-gate" aria-labelledby="opening-heading">
+    <div class="opening-backdrop" aria-hidden="true">
+      <!-- 3D Aurora Depth Orbs -->
+      <div class="opening-aurora aurora-1"></div>
+      <div class="opening-aurora aurora-2"></div>
+      <div class="opening-aurora aurora-3"></div>
+
+      <!-- Drifting 3D Soft Clouds -->
+      <div class="soft-cloud cloud-1"></div>
+      <div class="soft-cloud cloud-2"></div>
+      <div class="soft-cloud cloud-3"></div>
+
+      <!-- Twinkling Stars & Floating Doodles -->
+      <svg class="opening-star star-1" viewBox="0 0 40 40" width="34" height="34">
+        <path d="M20 2 L24 15 L37 19 L24 23 L20 36 L16 23 L3 19 L16 15 Z" fill="#F5D09C"/>
+      </svg>
+      <svg class="opening-star star-2" viewBox="0 0 40 40" width="26" height="26">
+        <path d="M20 4 L23 16 L35 19 L23 22 L20 34 L17 22 L5 19 L17 16 Z" fill="#FF85B3"/>
+      </svg>
+      <svg class="opening-star star-3" viewBox="0 0 40 40" width="30" height="30">
+        <path d="M20 3 L23.5 15.5 L36 19 L23.5 22.5 L20 35 L16.5 22.5 L4 19 L16.5 15.5 Z" fill="#FFFDFB"/>
+      </svg>
+    </div>
+
+    <div class="opening-stage">
+      <div class="opening-vip-pill">
+        <span aria-hidden="true">✨</span>
+        <span id="opening-badge-text">Special Heart Mail</span>
+        <span aria-hidden="true">✨</span>
+      </div>
+
+      <p class="opening-kicker" id="opening-kicker">A Special Delivery For</p>
+      <h2 id="opening-heading" class="opening-recipient">My Sweetheart</h2>
+
+      <!-- Envelope Stage With Peeking Plushies -->
+      <div class="opening-envelope-wrap">
+        <!-- Left Peeking Plushie Bear -->
+        <svg class="opening-plushie-peek peek-left" viewBox="0 0 110 120" width="88" height="96" aria-hidden="true">
+          <circle cx="30" cy="34" r="14" fill="#F4C7B8" stroke="#E5A592" stroke-width="2.5"/>
+          <circle cx="30" cy="34" r="7" fill="#FFB6D0"/>
+          <circle cx="80" cy="34" r="14" fill="#F4C7B8" stroke="#E5A592" stroke-width="2.5"/>
+          <circle cx="80" cy="34" r="7" fill="#FFB6D0"/>
+          <ellipse cx="55" cy="64" rx="34" ry="30" fill="#F8D8CE" stroke="#E5A592" stroke-width="2.5"/>
+          <ellipse cx="55" cy="72" rx="12" ry="9" fill="#FFFDFB"/>
+          <ellipse cx="55" cy="68" rx="4.5" ry="3" fill="#4A2E35"/>
+          <path d="M50 74 Q55 78 60 74" fill="none" stroke="#4A2E35" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="40" cy="58" r="3.4" fill="#4A2E35"/>
+          <circle cx="41.2" cy="56.8" r="1.1" fill="#FFFDFB"/>
+          <circle cx="70" cy="58" r="3.4" fill="#4A2E35"/>
+          <circle cx="71.2" cy="56.8" r="1.1" fill="#FFFDFB"/>
+          <ellipse cx="32" cy="66" rx="5.5" ry="3.2" fill="#FF9EC4" opacity="0.7"/>
+          <ellipse cx="78" cy="66" rx="5.5" ry="3.2" fill="#FF9EC4" opacity="0.7"/>
+        </svg>
+
+        <!-- Right Peeking Plushie Bunny -->
+        <svg class="opening-plushie-peek peek-right" viewBox="0 0 110 130" width="88" height="104" aria-hidden="true">
+          <ellipse cx="38" cy="32" rx="10" ry="26" transform="rotate(-12 38 32)" fill="#FFFDFB" stroke="#F4B8CC" stroke-width="2.5"/>
+          <ellipse cx="38" cy="34" rx="5" ry="17" transform="rotate(-12 38 34)" fill="#FFD1E2"/>
+          <ellipse cx="72" cy="32" rx="10" ry="26" transform="rotate(12 72 32)" fill="#FFFDFB" stroke="#F4B8CC" stroke-width="2.5"/>
+          <ellipse cx="72" cy="34" rx="5" ry="17" transform="rotate(12 72 34)" fill="#FFD1E2"/>
+          <ellipse cx="55" cy="80" rx="32" ry="28" fill="#FFFDFB" stroke="#F4B8CC" stroke-width="2.5"/>
+          <circle cx="42" cy="76" r="3.2" fill="#4A2E35"/>
+          <circle cx="43.2" cy="74.8" r="1.1" fill="#FFFDFB"/>
+          <circle cx="68" cy="76" r="3.2" fill="#4A2E35"/>
+          <circle cx="69.2" cy="74.8" r="1.1" fill="#FFFDFB"/>
+          <ellipse cx="34" cy="84" rx="5.5" ry="3" fill="#FFB6D0" opacity="0.75"/>
+          <ellipse cx="76" cy="84" rx="5.5" ry="3" fill="#FFB6D0" opacity="0.75"/>
+          <ellipse cx="55" cy="82" rx="3.5" ry="2.5" fill="#FF6B9E"/>
+          <path d="M50 87 Q55 91 60 87" fill="none" stroke="#4A2E35" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Giant Luxury 3D Envelope -->
+        <div id="opening-envelope" class="opening-envelope">
+          <div class="envelope-glow-ring" aria-hidden="true"></div>
+          <div class="envelope-back"></div>
+
+          <!-- Rising Scalloped Lace Keepsake Card -->
+          <div class="envelope-letter-preview" aria-hidden="true">
+            <div class="preview-lace"></div>
+            <span class="preview-stamp">100% PURE LOVE</span>
+            <p class="preview-script" id="preview-script">My Dearest...</p>
+            <p class="preview-sub" id="preview-sub">A tiny universe of love made just for you.</p>
+          </div>
+
+          <div class="envelope-pocket-left"></div>
+          <div class="envelope-pocket-right"></div>
+          <div class="envelope-pocket-bottom"></div>
+          <div class="envelope-ribbon-band" aria-hidden="true"></div>
+          <div class="envelope-flap"></div>
+
+          <!-- Satin Bow & Glowing Rose-Gold Heart Wax Seal Trigger -->
+          <button id="open-website-btn" class="wax-seal-btn" type="button" aria-label="Open envelope to enter your birthday and love surprise website">
+            <svg class="ribbon-bow" viewBox="0 0 150 76" width="136" height="68" aria-hidden="true">
+              <path d="M62 38 L34 68 L48 63 L56 70 L70 42 Z" fill="#FF85B3"/>
+              <path d="M88 38 L116 68 L102 63 L94 70 L80 42 Z" fill="#FF85B3"/>
+              <path d="M72 34 C44 8 12 15 19 36 C25 54 54 47 72 36 Z" fill="#FFC4DA" stroke="#FF6B9E" stroke-width="2.2"/>
+              <path d="M78 34 C106 8 138 15 131 36 C125 54 96 47 78 36 Z" fill="#FFC4DA" stroke="#FF6B9E" stroke-width="2.2"/>
+              <rect x="65" y="25" width="20" height="17" rx="8" fill="#FF6B9E" stroke="#F5D09C" stroke-width="1.5"/>
+            </svg>
+            <span class="wax-seal-disc">
+              <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+                <path d="M16 28 C16 28 4 20 4 11.5 C4 7.5 7.2 4.5 11 4.5 C13.3 4.5 15.2 5.7 16 7.4 C16.8 5.7 18.7 4.5 21 4.5 C24.8 4.5 28 7.5 28 11.5 C28 20 16 28 16 28 Z" fill="#FFFDFB"/>
+              </svg>
+            </span>
+            <span class="wax-seal-hint" id="opening-cta-hint">Tap to Open Your World ♡</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="opening-footnote" id="opening-footnote">Sealed with kisses, soft hugs &amp; a little sparkle</p>
+    </div>
+  </section>
+
+  <!-- 3D Depth Ambient Background Layer (Orbs, Moving Plushies, Stars, Petals & Sparkle Trail) -->
+  <div id="ambient-layer" class="ambient-layer" aria-hidden="true">
+    <!-- 3D Blurred Pastel Depth Spheres -->
+    <div class="depth-orb orb-1" data-parallax="0.02"></div>
+    <div class="depth-orb orb-2" data-parallax="0.035"></div>
+    <div class="depth-orb orb-3" data-parallax="0.025"></div>
+    <div class="depth-orb orb-4" data-parallax="0.045"></div>
+
+    <!-- Floating Cute 3D-Shaded Elements -->
+    <!-- 1. Floating Plushie Bunny -->
+    <svg class="float-plushie plushie-bunny" data-parallax="0.05" viewBox="0 0 120 140" width="102" height="118">
+      <ellipse cx="42" cy="34" rx="11" ry="28" transform="rotate(-10 42 34)" fill="#FFFDFB" stroke="#F4B8CC" stroke-width="2.5"/>
+      <ellipse cx="42" cy="36" rx="5" ry="18" transform="rotate(-10 42 36)" fill="#FFD1E2"/>
+      <ellipse cx="78" cy="34" rx="11" ry="28" transform="rotate(10 78 34)" fill="#FFFDFB" stroke="#F4B8CC" stroke-width="2.5"/>
+      <ellipse cx="78" cy="36" rx="5" ry="18" transform="rotate(10 78 36)" fill="#FFD1E2"/>
+      <ellipse cx="60" cy="84" rx="34" ry="30" fill="#FFFDFB" stroke="#F4B8CC" stroke-width="2.5"/>
+      <circle cx="47" cy="80" r="3" fill="#4A2E35"/>
+      <circle cx="73" cy="80" r="3" fill="#4A2E35"/>
+      <ellipse cx="38" cy="88" rx="6" ry="3.5" fill="#FFB6D0" opacity="0.7"/>
+      <ellipse cx="82" cy="88" rx="6" ry="3.5" fill="#FFB6D0" opacity="0.7"/>
+      <ellipse cx="60" cy="86" rx="3.5" ry="2.5" fill="#FF6B9E"/>
+      <path d="M55 91 Q60 95 65 91" fill="none" stroke="#4A2E35" stroke-width="2" stroke-linecap="round"/>
+      <path d="M60 54 L50 48 L50 60 Z M60 54 L70 48 L70 60 Z" fill="#FF6B9E"/>
+      <circle cx="60" cy="54" r="3.5" fill="#FFE0EC"/>
+    </svg>
+
+    <!-- 2. Floating Sleepy Teddy -->
+    <svg class="float-plushie plushie-teddy" data-parallax="0.065" viewBox="0 0 120 120" width="96" height="96">
+      <circle cx="32" cy="34" r="14" fill="#F4C7B8" stroke="#E5A592" stroke-width="2.5"/>
+      <circle cx="32" cy="34" r="7" fill="#FFD1E2"/>
+      <circle cx="88" cy="34" r="14" fill="#F4C7B8" stroke="#E5A592" stroke-width="2.5"/>
+      <circle cx="88" cy="34" r="7" fill="#FFD1E2"/>
+      <ellipse cx="60" cy="64" rx="36" ry="32" fill="#F8D8CE" stroke="#E5A592" stroke-width="2.5"/>
+      <ellipse cx="60" cy="72" rx="13" ry="10" fill="#FFFDFB"/>
+      <ellipse cx="60" cy="68" rx="4.5" ry="3" fill="#4A2E35"/>
+      <path d="M41 57 Q45 61 49 57" fill="none" stroke="#4A2E35" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M71 57 Q75 61 79 57" fill="none" stroke="#4A2E35" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="36" cy="66" rx="5.5" ry="3" fill="#FF9EC4" opacity="0.65"/>
+      <ellipse cx="84" cy="66" rx="5.5" ry="3" fill="#FF9EC4" opacity="0.65"/>
+    </svg>
+
+    <!-- 3. Floating Plush Heart Cushion -->
+    <svg class="float-plushie plushie-heart-cushion" data-parallax="0.045" viewBox="0 0 100 100" width="76" height="76">
+      <defs>
+        <radialGradient id="heartPillowGrad" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#FFFDFB"/>
+          <stop offset="45%" stop-color="#FFB6D0"/>
+          <stop offset="100%" stop-color="#FF6B9E"/>
+        </radialGradient>
+      </defs>
+      <path d="M50 86 C50 86 14 62 14 36 C14 22 25 12 37 12 C44 12 48 16 50 21 C52 16 56 12 63 12 C75 12 86 22 86 36 C86 62 50 86 50 86 Z" fill="url(#heartPillowGrad)" stroke="#FFFDFB" stroke-width="2.5"/>
+    </svg>
+
+    <!-- 4. Floating Satin Bow -->
+    <svg class="float-plushie plushie-bow" data-parallax="0.035" viewBox="0 0 100 60" width="80" height="48">
+      <path d="M48 30 C28 10 8 16 14 32 C19 46 38 40 48 32 Z" fill="#FFE0EC" stroke="#FF85B3" stroke-width="2"/>
+      <path d="M52 30 C72 10 92 16 86 32 C81 46 62 40 52 32 Z" fill="#FFE0EC" stroke="#FF85B3" stroke-width="2"/>
+      <circle cx="50" cy="31" r="7" fill="#FF85B3"/>
+    </svg>
+
+    <!-- 5. Floating Crescent Moon & Champagne Star -->
+    <svg class="float-plushie plushie-moon" data-parallax="0.055" viewBox="0 0 90 90" width="68" height="68">
+      <path d="M56 16 C38 18 26 34 28 52 C30 68 44 78 60 76 C47 72 40 59 42 44 C44 31 50 22 56 16 Z" fill="#F5D09C" stroke="#FFFDFB" stroke-width="2"/>
+      <path d="M64 26 L66 32 L72 34 L66 36 L64 42 L62 36 L56 34 L62 32 Z" fill="#FF85B3"/>
+    </svg>
+
+    <!-- 6. Floating Sparkle Cluster -->
+    <svg class="float-plushie plushie-sparkle" data-parallax="0.05" viewBox="0 0 80 80" width="62" height="62">
+      <path d="M40 8 L45 27 L64 32 L45 37 L40 56 L35 37 L16 32 L35 27 Z" fill="#FFB6D0" opacity="0.88"/>
+      <path d="M62 50 L64 56 L70 58 L64 60 L62 66 L60 60 L54 58 L60 56 Z" fill="#F5D09C" opacity="0.9"/>
+    </svg>
+
+    <!-- Container for Floating Petals/Hearts & Cursor Sparkle Trail -->
+    <div id="floating-petals" class="floating-petals"></div>
+    <div id="sparkle-trail" class="sparkle-trail"></div>
+  </div>
+
+  <!-- Utility Controls (Romantic Chime & Extra Sparkle Love Mode) -->
+  <aside class="floating-controls" aria-label="Experience controls">
+    <button id="music-toggle" class="control-pill" type="button" aria-pressed="false" aria-label="Toggle gentle romantic music chime">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+      </svg>
+      <span class="control-label">Chime</span>
+    </button>
+
+    <button id="love-mode-toggle" class="control-pill" type="button" aria-pressed="false" aria-label="Toggle extra sparkle love mode">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+        <path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-2.2L12 2z"/>
+      </svg>
+      <span class="control-label">Love Mode</span>
+    </button>
+  </aside>
+
+  <!-- Floating Pill Glass Navbar -->
+  <header id="site-header" class="site-header" inert>
+    <nav class="pill-nav" aria-label="Primary">
+      <ul class="pill-nav-list">
+        <li>
+          <a href="#hero" class="pill-nav-link is-active" data-scroll-target="#hero">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span>Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#love-letter" class="pill-nav-link" data-scroll-target="#love-letter">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="3"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <span>Letter</span>
+          </a>
+        </li>
+        <li>
+          <a href="#memories" class="pill-nav-link" data-scroll-target="#memories">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3"/>
+              <circle cx="9" cy="9" r="2"/>
+              <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+            </svg>
+            <span>Memories</span>
+          </a>
+        </li>
+        <li>
+          <a href="#love-jar" class="pill-nav-link" data-scroll-target="#love-jar">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/>
+            </svg>
+            <span>Reasons</span>
+          </a>
+        </li>
+        <li>
+          <a href="#timeline" class="pill-nav-link" data-scroll-target="#timeline">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7v5l3 2"/>
+            </svg>
+            <span>Story</span>
+          </a>
+        </li>
+        <li>
+          <a href="#coupons" class="pill-nav-link" data-scroll-target="#coupons">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+              <path d="M13 5v2M13 17v2M13 11v2"/>
+            </svg>
+            <span>Coupons</span>
+          </a>
+        </li>
+        <li>
+          <a href="#finale" class="pill-nav-link" data-scroll-target="#finale">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+            <span>Hug Me</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Romantic Website Content (Inert while Opening Envelope is Closed) -->
+  <main id="main-content" class="site-main" inert>
+    <!-- 1. HERO SECTION: "My Favorite Person" -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="ribbon-badge hero-stagger" style="--stagger: 1" id="hero-badge">
+            <span aria-hidden="true">🎀</span>
+            <span id="hero-badge-text">Happy Birthday &amp; Forever Us</span>
+          </div>
+
+          <h1 id="hero-heading" class="hero-title hero-stagger" style="--stagger: 2" tabindex="-1">
+            <span class="hero-greeting" id="hero-greeting">To My Favorite Person,</span>
+            <span class="hero-name" id="her-name-display">My Sweetheart</span>
+          </h1>
+
+          <p class="hero-subtitle hero-stagger" style="--stagger: 3" id="hero-subtitle">
+            You make ordinary days feel like warm sunshine, cozy blankets, and my favorite love song on repeat.
+          </p>
+
+          <!-- Live Days Together Counter -->
+          <div class="counter-card glass-card hero-stagger" style="--stagger: 4" aria-label="Time spent together">
+            <p class="counter-label" id="hero-counter-label">Loving You For</p>
+            <div class="counter-grid" id="days-counter">
+              <div class="counter-unit">
+                <span class="counter-value" id="count-days">0</span>
+                <span class="counter-name">Days</span>
+              </div>
+              <div class="counter-unit">
+                <span class="counter-value" id="count-hours">00</span>
+                <span class="counter-name">Hours</span>
+              </div>
+              <div class="counter-unit">
+                <span class="counter-value" id="count-minutes">00</span>
+                <span class="counter-name">Mins</span>
+              </div>
+              <div class="counter-unit">
+                <span class="counter-value" id="count-seconds">00</span>
+                <span class="counter-name">Secs</span>
+              </div>
+            </div>
+            <p class="counter-since" id="anniversary-display">Since our very first day together</p>
+          </div>
+
+          <div class="hero-cta-row hero-stagger" style="--stagger: 5">
+            <button id="open-heart-btn" class="btn-primary-glow" type="button">
+              <span id="hero-cta-text">Open My Heart</span>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </button>
+
+            <a href="#love-letter" class="btn-soft-link" data-scroll-target="#love-letter">
+              <span>Read Your Letter</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Cute Animated Plushie Duo Illustration -->
+        <div class="hero-visual hero-stagger" style="--stagger: 3">
+          <div class="plushie-stage glass-card">
+            <div class="plushie-glow" aria-hidden="true"></div>
+            <svg class="hero-plushie-svg" viewBox="0 0 320 300" width="320" height="300" aria-hidden="true">
+              <!-- Soft Cloud Cushion -->
+              <path d="M55 245 Q30 245 30 222 Q30 202 52 200 Q60 175 88 180 Q110 165 138 175 Q160 160 186 175 Q215 166 234 184 Q260 182 272 204 Q292 208 290 228 Q288 245 262 245 Z" fill="#FFFDFB" stroke="#FFD1E2" stroke-width="3"/>
+
+              <!-- Plushie Teddy Bear (Left) -->
+              <g class="plushie-left">
+                <circle cx="88" cy="112" r="20" fill="#F4C7B8" stroke="#E5A592" stroke-width="3"/>
+                <circle cx="88" cy="112" r="10" fill="#FFB6D0"/>
+                <circle cx="144" cy="108" r="20" fill="#F4C7B8" stroke="#E5A592" stroke-width="3"/>
+                <circle cx="144" cy="108" r="10" fill="#FFB6D0"/>
+                <ellipse cx="118" cy="202" rx="42" ry="38" fill="#F8D8CE" stroke="#E5A592" stroke-width="3"/>
+                <ellipse cx="118" cy="205" rx="22" ry="20" fill="#FFF5F8"/>
+                <ellipse cx="118" cy="144" rx="46" ry="40" fill="#F8D8CE" stroke="#E5A592" stroke-width="3"/>
+                <ellipse cx="118" cy="154" rx="16" ry="12" fill="#FFFDFB"/>
+                <ellipse cx="118" cy="149" rx="5.5" ry="3.8" fill="#4A2E35"/>
+                <path d="M112 156 Q118 162 124 156" fill="none" stroke="#4A2E35" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="99" cy="138" r="4.2" fill="#4A2E35"/>
+                <circle cx="100.5" cy="136.5" r="1.5" fill="#FFFDFB"/>
+                <circle cx="137" cy="138" r="4.2" fill="#4A2E35"/>
+                <circle cx="138.5" cy="136.5" r="1.5" fill="#FFFDFB"/>
+                <ellipse cx="89" cy="147" rx="7" ry="4" fill="#FF9EC4" opacity="0.65"/>
+                <ellipse cx="147" cy="147" rx="7" ry="4" fill="#FF9EC4" opacity="0.65"/>
+              </g>
+
+              <!-- Plushie Bunny (Right) -->
+              <g class="plushie-right">
+                <ellipse cx="192" cy="76" rx="13" ry="34" transform="rotate(-12 192 76)" fill="#FFFDFB" stroke="#F4B8CC" stroke-width="3"/>
+                <ellipse cx="192" cy="78" rx="6" ry="22" transform="rotate(-12 192 78)" fill="#FFD1E2"/>
+                <ellipse cx="234" cy="76" rx="13" ry="34" transform="rotate(14 234 76)" fill="#FFFDFB" stroke="#F4B8CC" stroke-width="3"/>
+                <ellipse cx="234" cy="78" rx="6" ry="22" transform="rotate(14 234 78)" fill="#FFD1E2"/>
+                <ellipse cx="212" cy="204" rx="38" ry="36" fill="#FFFDFB" stroke="#F4B8CC" stroke-width="3"/>
+                <ellipse cx="212" cy="146" rx="42" ry="38" fill="#FFFDFB" stroke="#F4B8CC" stroke-width="3"/>
+                <circle cx="196" cy="140" r="4" fill="#4A2E35"/>
+                <circle cx="197.5" cy="138.5" r="1.4" fill="#FFFDFB"/>
+                <circle cx="228" cy="140" r="4" fill="#4A2E35"/>
+                <circle cx="229.5" cy="138.5" r="1.4" fill="#FFFDFB"/>
+                <ellipse cx="185" cy="149" rx="7" ry="4" fill="#FFB6D0" opacity="0.75"/>
+                <ellipse cx="239" cy="149" rx="7" ry="4" fill="#FFB6D0" opacity="0.75"/>
+                <ellipse cx="212" cy="148" rx="4" ry="2.8" fill="#FF6B9E"/>
+                <path d="M206 154 Q212 159 218 154" fill="none" stroke="#4A2E35" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M236 114 L222 104 L224 122 Z" fill="#FF6B9E"/>
+                <path d="M236 114 L252 106 L248 124 Z" fill="#FF6B9E"/>
+                <circle cx="236" cy="114" r="4.5" fill="#FFE0EC"/>
+              </g>
+
+              <!-- Shared Glowing Heart + Rising Mini Hearts -->
+              <g class="shared-heart">
+                <path d="M164 218 C164 218 134 198 134 178 C134 167 143 159 153 159 C159 159 162.5 162 164 166 C165.5 162 169 159 175 159 C185 159 194 167 194 178 C194 198 164 218 164 218 Z" fill="#FF6B9E" stroke="#FFFDFB" stroke-width="3"/>
+                <path d="M148 172 C148 168 152 166 155 166" fill="none" stroke="#FFFDFB" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+              </g>
+              <path class="rising-mini-heart rmh-1" d="M164 148 C164 148 155 141 155 135 C155 131 158 129 161 129 C162.5 129 163.6 130 164 131.2 C164.4 130 165.5 129 167 129 C170 129 173 131 173 135 C173 141 164 148 164 148 Z" fill="#FF85B3"/>
+              <path class="rising-mini-heart rmh-2" d="M150 132 C150 132 144 127 144 123 C144 120.5 146 119 148 119 C149 119 149.7 119.6 150 120.4 C150.3 119.6 151 119 152 119 C154 119 156 120.5 156 123 C156 127 150 132 150 132 Z" fill="#F5D09C"/>
+
+              <!-- Floating Mini Sparkles -->
+              <path class="sparkle-pop" d="M62 165 L65 173 L73 176 L65 179 L62 187 L59 179 L51 176 L59 173 Z" fill="#FF6B9E"/>
+              <path class="sparkle-pop" d="M266 142 L269 149 L276 152 L269 155 L266 162 L263 155 L256 152 L263 149 Z" fill="#F5D09C"/>
+              <path class="sparkle-pop" d="M160 66 L163 75 L172 78 L163 81 L160 90 L157 81 L148 78 L157 75 Z" fill="#FF85B3"/>
+            </svg>
+            <p class="plushie-caption" id="hero-plushie-caption">Us in plushie form — always cuddling close</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cute Lace / Ribbon Section Divider -->
+    <div class="lace-divider" aria-hidden="true">
+      <span class="lace-heart">♡</span>
+    </div>
+
+    <!-- 2. INTERACTIVE LOVE LETTER ENVELOPE -->
+    <section id="love-letter" class="section-block reveal-on-scroll">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-pill">From My Heart To Yours</span>
+          <h2 class="section-title" id="letter-heading">A Love Letter Just For You</h2>
+          <p class="section-subtitle" id="letter-subheading">Tap the wax seal to unseal my favorite words for you.</p>
+        </div>
+
+        <div class="letter-stage">
+          <div id="letter-envelope" class="letter-envelope">
+            <div class="letter-env-back"></div>
+
+            <!-- The Stationery Letter That Slides Out -->
+            <article id="letter-paper" class="letter-paper" aria-label="Love letter">
+              <div class="letter-paper-top">
+                <span class="letter-date" id="letter-date">Today &amp; Always</span>
+                <span class="letter-stamp-mini" aria-hidden="true">💌</span>
+              </div>
+              <p class="letter-salutation" id="letter-salutation">My Dearest Love,</p>
+              <div id="letter-paragraphs" class="letter-body"></div>
+              <p class="letter-closing" id="letter-closing">Forever yours,</p>
+              <p class="letter-signature" id="letter-signature">Your Forever Boy</p>
+            </article>
+
+            <div class="letter-env-pocket"></div>
+            <div class="letter-env-flap"></div>
+
+            <button id="toggle-letter-btn" class="letter-seal-btn" type="button" aria-expanded="false" aria-controls="letter-paper">
+              <span class="seal-bow-icon" aria-hidden="true">🎀</span>
+              <span class="seal-btn-text" id="letter-btn-text">Open Love Letter</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="lace-divider" aria-hidden="true">
+      <span class="lace-heart">🎀</span>
+    </div>
+
+    <!-- 3. OUR MEMORIES CAROUSEL (Embla Carousel) -->
+    <section id="memories" class="section-block reveal-on-scroll">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-pill">Polaroid Keepsakes</span>
+          <h2 class="section-title" id="memories-heading">Our Sweetest Memories</h2>
+          <p class="section-subtitle" id="memories-subheading">Swipe, drag, or click through my favorite moments with you.</p>
+        </div>
+
+        <div class="carousel-wrapper">
+          <div id="memories-viewport" class="embla" role="region" aria-roledescription="carousel" aria-label="Our photo memories">
+            <div id="memories-track" class="embla__container"></div>
+          </div>
+
+          <div class="carousel-controls">
+            <button id="carousel-prev" class="carousel-arrow" type="button" aria-label="Previous memory">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6"/>
+              </svg>
+            </button>
+
+            <div id="carousel-dots" class="carousel-dots" role="tablist" aria-label="Choose a memory slide"></div>
+
+            <button id="carousel-next" class="carousel-arrow" type="button" aria-label="Next memory">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="lace-divider" aria-hidden="true">
+      <span class="lace-heart">✨</span>
+    </div>
+
+    <!-- 4. REASONS WHY I LOVE YOU (Interactive Plushie Jar + 3D Flip Cards) -->
+    <section id="love-jar" class="section-block reveal-on-scroll">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-pill">Little Things That Mean Everything</span>
+          <h2 class="section-title" id="reasons-heading">Reasons Why I Love You</h2>
+          <p class="section-subtitle" id="reasons-subheading">Tap the plushie jar for a sweet note, or flip the pastel cards below.</p>
+        </div>
+
+        <!-- Interactive Plushie Love Jar -->
+        <div class="love-jar-showcase glass-card">
+          <button id="love-jar-btn" class="jar-trigger" type="button" aria-label="Tap the love jar to draw a reason why I love you">
+            <span class="jar-halo" aria-hidden="true"></span>
+            <svg class="jar-svg" viewBox="0 0 180 210" width="170" height="198" aria-hidden="true">
+              <rect x="48" y="22" width="84" height="18" rx="6" fill="#FFB6D0" stroke="#FF6B9E" stroke-width="2.5"/>
+              <path d="M90 36 L68 24 L68 48 Z M90 36 L112 24 L112 48 Z" fill="#FF6B9E"/>
+              <circle cx="90" cy="36" r="6" fill="#FFFDFB"/>
+              <path d="M44 46 L136 46 L146 66 L146 176 Q146 196 126 196 L54 196 Q34 196 34 176 L34 66 Z" fill="rgba(255, 253, 251, 0.88)" stroke="#F4B8CC" stroke-width="3"/>
+              <g class="jar-hearts-group">
+                <path d="M68 164 C68 164 52 153 52 143 C52 137 57 133 62 133 C65 133 67 135 68 137 C69 135 71 133 74 133 C79 133 84 137 84 143 C84 153 68 164 68 164 Z" fill="#FF85B3"/>
+                <path d="M112 168 C112 168 96 157 96 147 C96 141 101 137 106 137 C109 137 111 139 112 141 C113 139 115 137 118 137 C123 137 128 141 128 147 C128 157 112 168 112 168 Z" fill="#FFB6D0"/>
+                <path d="M90 138 C90 138 72 126 72 115 C72 108 77 104 83 104 C86 104 89 106 90 109 C91 106 94 104 97 104 C103 104 108 108 108 115 C108 126 90 138 90 138 Z" fill="#FF6B9E"/>
+                <path d="M66 112 C66 112 54 104 54 96 C54 92 57 89 61 89 C63 89 65 90 66 92 C67 90 69 89 71 89 C75 89 78 92 78 96 C78 104 66 112 66 112 Z" fill="#F5D09C"/>
+                <path d="M114 114 C114 114 102 106 102 98 C102 94 105 91 109 91 C111 91 113 92 114 94 C115 92 117 91 119 91 C123 91 126 94 126 98 C126 106 114 114 114 114 Z" fill="#FF9EC4"/>
+              </g>
+              <rect x="60" y="72" width="60" height="26" rx="10" fill="#FFF5F8" stroke="#FFB6D0" stroke-width="2"/>
+              <text x="90" y="89" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="11" font-weight="700" fill="#4A2E35">LOVE JAR</text>
+              <path d="M46 72 L46 168" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+            </svg>
+            <span class="jar-tap-pill">Tap for a Reason ♡</span>
+          </button>
+
+          <div class="jar-note-panel">
+            <span class="jar-note-counter" id="jar-counter">Reason #1</span>
+            <p class="jar-note-text" id="jar-reason-text">Tap the jar to pull out a sweet reason why I adore you!</p>
+            <p class="jar-note-hint">Every single tap pulls a new heart note from the jar</p>
+          </div>
+        </div>
+
+        <!-- 3D Flip Cards Grid -->
+        <h3 class="subsection-heading" id="reasons-cards-heading">Tap Any Card to Flip</h3>
+        <div id="reasons-grid" class="reasons-grid"></div>
+      </div>
+    </section>
+
+    <div class="lace-divider" aria-hidden="true">
+      <span class="lace-heart">🌸</span>
+    </div>
+
+    <!-- 5. OUR STORY TIMELINE -->
+    <section id="timeline" class="section-block reveal-on-scroll">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-pill">Every Chapter With You</span>
+          <h2 class="section-title" id="timeline-heading">Our Story So Far</h2>
+          <p class="section-subtitle" id="timeline-subheading">The little milestones that turned into my favorite story ever.</p>
+        </div>
+
+        <ol id="timeline-list" class="timeline-list"></ol>
+      </div>
+    </section>
+
+    <div class="lace-divider" aria-hidden="true">
+      <span class="lace-heart">🧸</span>
+    </div>
+
+    <!-- 6. "OPEN WHEN..." & LOVE COUPONS -->
+    <section id="coupons" class="section-block reveal-on-scroll">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-pill">Little Gifts Anytime</span>
+          <h2 class="section-title" id="gifts-heading">Open When &amp; Love Coupons</h2>
+          <p class="section-subtitle" id="gifts-subheading">Comfort notes for any mood, plus unlimited love coupons you can claim anytime.</p>
+        </div>
+
+        <h3 class="subsection-heading" id="open-when-heading">Open When...</h3>
+        <div id="open-when-grid" class="open-when-grid"></div>
+
+        <div class="coupons-heading-row">
+          <h3 class="subsection-heading" id="coupons-heading">Your Love Coupons</h3>
+          <button id="reset-coupons-btn" class="text-link-btn" type="button">Refresh Coupons</button>
+        </div>
+        <div id="coupons-grid" class="coupons-grid"></div>
+      </div>
+    </section>
+
+    <div class="lace-divider" aria-hidden="true">
+      <span class="lace-heart">💖</span>
+    </div>
+
+    <!-- 7. DEEP LOVE FINALE: "Send Me a Hug" / Forever Promise -->
+    <section id="finale" class="section-block finale-section reveal-on-scroll">
+      <div class="container">
+        <div class="finale-card glass-card">
+          <div class="finale-aurora" aria-hidden="true"></div>
+          <div class="finale-ribbon" aria-hidden="true">🎀 Forever &amp; Always 🎀</div>
+          <h2 class="finale-title" id="finale-heading">No Matter What, I'm Always Yours</h2>
+          <p class="finale-promise" id="finale-promise">
+            I promise to keep choosing you in every season, to hold your hand on hard days, laugh with you over silly things, and love you softer and deeper every single year.
+          </p>
+
+          <div class="hug-interactive-zone">
+            <div id="hug-floating-messages" class="hug-floating-messages" aria-hidden="true"></div>
+
+            <button id="hug-btn" class="hug-mega-btn" type="button">
+              <span class="hug-btn-emoji" aria-hidden="true">🫂</span>
+              <span id="hug-button-text">Tap for a Hug &amp; Kiss</span>
+              <span class="hug-btn-emoji" aria-hidden="true">💋</span>
+            </button>
+
+            <p class="hug-counter-line">
+              Hugs &amp; kisses sent: <strong id="hug-count">0</strong>
+            </p>
+          </div>
+
+          <p class="finale-signoff">
+            <span id="finale-signoff">All my love, forever &amp; always —</span>
+            <strong id="finale-signature">Your Forever Boy</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer" class="site-footer" inert>
+    <div class="container footer-inner">
+      <p class="footer-note">
+        Made with endless love for <span id="footer-her-name">My Sweetheart</span>
+      </p>
+      <button id="replay-opening-btn" class="text-link-btn" type="button">Replay Opening Envelope</button>
+    </div>
+  </footer>
+
+  <!-- Native Dialog for "Open When..." Letters -->
+  <dialog id="open-when-dialog" class="romantic-dialog" closedby="any" aria-labelledby="open-when-dialog-title">
+    <div class="dialog-card">
+      <div class="dialog-header">
+        <span class="dialog-badge" id="open-when-dialog-emoji" aria-hidden="true">💌</span>
+        <h2 id="open-when-dialog-title" class="dialog-title">Open When...</h2>
+      </div>
+      <p id="open-when-dialog-body" class="dialog-body"></p>
+      <form method="dialog" class="dialog-actions">
+        <button class="btn-primary-glow" value="close">Keep in My Heart ♡</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>
